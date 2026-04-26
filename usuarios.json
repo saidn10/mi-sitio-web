@@ -1,0 +1,78 @@
+[
+  {
+    "usuario": "admin",
+    "clave": "123456",
+    "rol": "admin"
+  },
+  {
+    "usuario": "saito",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "juan",
+    "correo": "juan@mail.com",
+    "clave": "123",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "juanito",
+    "correo": "juan@gmail.com",
+    "clave": "123",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "juanito2",
+    "correo": "juan@mail.com",
+    "clave": "123",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "prueba1",
+    "correo": "juan@mail.com",
+    "clave": "123",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "prueba4",
+    "correo": "juan@mail.com",
+    "clave": "123",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "saito1",
+    "correo": "said.naar@gmail.com",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "saito2",
+    "correo": "said.naar@gmail.com",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "saito4",
+    "correo": "said1057@outlook.com",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "lorena",
+    "correo": "lorena1@gmail.com",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "eliano",
+    "correo": "eliano123@gmail.com",
+    "clave": "123456",
+    "rol": "usuario"
+  },
+  {
+    "usuario": "prueba5",
+    "correo": "juan@mail.com",
+    "clave": "123",
+    "rol": "usuario"
+  }
+]

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SIREQ Admin</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#F4F6F8;
+  margin:0;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+  background:#3F6FA8;
+  color:white;
+}
+
+.logout{
+  background:#C21875;
+  color:white;
+  border:none;
+  padding:8px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.container{
+  text-align:center;
+  padding:20px;
+}
+
+table{
+  width:80%;
+  margin:20px auto;
+  border-collapse: collapse;
+  background:white;
+}
+
+th, td{
+  padding:10px;
+  border:1px solid #ccc;
+}
+
+th{
+  background:#3F6FA8;
+  color:white;
+}
+
+button{
+  padding:6px 10px;
+  margin:5px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.cancelar{ background:#C21875; color:white; }
+.editar{ background:#3F6FA8; color:white; }
+
+input{
+  padding:8px;
+  margin:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+  <h1>SIREQ Admin</h1>
+  <button class="logout" onclick="logout()">Cerrar sesión</button>
+</div>
+
+<div class="container">
+
+<h2>Reservas</h2>
+
+<!-- 🔥 BOTONES SUPERIORES -->
+<button onclick="cargar()">Actualizar</button>
+<button onclick="irRecursos()">Gestionar Recursos</button>
+
+<br><br>
+
+<!-- 🔵 FILTRO PARA EXPORTAR -->
+<label>Desde:</label>
+<input type="date" id="desde">
+
+<label>Hasta:</label>
+<input type="date" id="hasta">
+
+<button onclick="exportar()">Exportar por fecha</button>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Usuario</th>
+<th>Fecha</th>
+<th>Estado</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody id="tabla"></tbody>
+</table>
+
+</div>
+
+<script>
+
+const API = "http://localhost:3000/api";
+
+/* ================= RESERVAS ================= */
+function cargar(){
+  fetch(API + "/reservas")
+  .then(res => res.json())
+  .then(data => {
+
+    let html = "";
+
+    data.forEach(r => {
+      html += `
+      <tr>
+        <td>${r.id}</td>
+        <td>${r.usuario}</td>
+        <td>${r.fecha || "Sin fecha"}</td>
+        <td>${r.estado}</td>
+        <td>
+          <button class="cancelar" onclick="cancelar(${r.id})">Cancelar</button>
+          <button class="editar" onclick="editar(${r.id})">Editar</button>
+        </td>
+      </tr>
+      `;
+    });
+
+    document.getElementById("tabla").innerHTML = html;
+  });
+}
+
+/* CANCELAR */
+function cancelar(id){
+  fetch(API + "/reservas/" + id, { method:"PUT" })
+  .then(() => cargar());
+}
+
+/* EDITAR */
+function editar(id){
+  const fecha = prompt("Nueva fecha:");
+  const inicio = prompt("Hora inicio:");
+  const fin = prompt("Hora fin:");
+
+  fetch(API + "/modificar/" + id, {
+    method:"PUT",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ fecha, inicio, fin })
+  })
+  .then(() => cargar());
+}
+
+/* ================= EXPORTAR ================= */
+function exportar(){
+
+  const desde = document.getElementById("desde").value;
+  const hasta = document.getElementById("hasta").value;
+
+  fetch(API + "/reservas")
+  .then(res => res.json())
+  .then(data => {
+
+    const filtradas = data.filter(r => {
+      if(!r.fecha) return false;
+      return r.fecha >= desde && r.fecha <= hasta;
+    });
+
+    let csv = "ID,Usuario,Fecha,Estado\n";
+
+    filtradas.forEach(r => {
+      csv += `${r.id},${r.usuario},${r.fecha},${r.estado}\n`;
+    });
+
+    const blob = new Blob([csv]);
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reservas_filtradas.csv";
+    a.click();
+
+  });
+}
+
+/* 🔥 IR A RECURSOS */
+function irRecursos(){
+  window.location.href = "recursos.html";
+}
+
+/* ================= GENERAL ================= */
+function logout(){
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+
+/* AUTOLOAD */
+cargar();
+
+</script>
+
+</body>
+</html>

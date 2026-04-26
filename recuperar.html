@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nueva contraseña</title>
+</head>
+
+<body>
+
+<h2>Nueva contraseña</h2>
+
+<input id="clave" type="password" placeholder="Nueva clave">
+<button onclick="cambiar()">Guardar</button>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const token = params.get("token");
+const correo = params.get("correo");
+
+function cambiar(){
+
+  const clave = document.getElementById("clave").value;
+
+  fetch("http://localhost:3000/api/reset", {
+    method:"POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ correo, token, nuevaClave: clave })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.mensaje || data.error);
+    window.location.href = "index.html";
+  });
+
+}
+
+</script>
+
+</body>
+</html>

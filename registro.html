@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro SIREQ</title>
+
+<style>
+
+/* ===== FONDO ===== */
+body{
+  font-family: Arial;
+  background:#F4F6F8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* ===== CAJA ===== */
+.box{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== TITULO ===== */
+h2{
+  color:#3F6FA8;
+}
+
+/* ===== INPUTS ===== */
+input{
+  width:90%;
+  padding:10px;
+  margin:10px;
+  border:1px solid #E5E7EB;
+  border-radius:5px;
+}
+
+/* ===== BOTON PRINCIPAL ===== */
+.btn-primary{
+  width:95%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  background:#C21875;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.btn-primary:hover{
+  background:#A11460;
+}
+
+/* ===== BOTON SECUNDARIO ===== */
+.btn-secondary{
+  width:95%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  background:#3F6FA8;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.btn-secondary:hover{
+  background:#2e5280;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:250px;
+  margin:200px auto;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* BOTON MODAL */
+.modal-content button{
+  background:#C21875;
+  color:white;
+  border:none;
+  padding:8px 15px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.modal-content button:hover{
+  background:#A11460;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Registro</h2>
+
+<input id="usuario" placeholder="Usuario">
+<input id="correo" placeholder="Correo">
+<input id="clave" type="password" placeholder="Clave">
+
+<button class="btn-primary" onclick="registrar()">Crear Cuenta</button>
+
+<button class="btn-secondary" onclick="volver()">Volver al Login</button>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p id="mensaje"></p>
+    <button onclick="cerrar()">OK</button>
+  </div>
+</div>
+
+<script>
+
+const API = "http://localhost:3000/api";
+
+function registrar(){
+
+  const usuario = document.getElementById("usuario").value;
+  const correo = document.getElementById("correo").value;
+  const clave = document.getElementById("clave").value;
+
+  fetch(API + "/register", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ usuario, correo, clave })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    const modal = document.getElementById("modal");
+    const mensaje = document.getElementById("mensaje");
+
+    if(data.error){
+      mensaje.innerText = data.error;
+    }else{
+      mensaje.innerText = data.mensaje;
+    }
+
+    modal.style.display = "block";
+
+  });
+
+}
+
+function cerrar(){
+  document.getElementById("modal").style.display = "none";
+  window.location.href = "index.html";
+}
+
+function volver(){
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

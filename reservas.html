@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SIREQ Reservas</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #F4F6F8;
+      margin: 0;
+    }
+
+    .header {
+      position: relative;
+      padding: 15px;
+      background: #3F6FA8;
+      color: white;
+      text-align: center;
+    }
+
+    .logout {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: #C21875;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 5px;
+      width: auto;
+      display: inline-block;
+    }
+
+    .logout:hover {
+      background: #A11460;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #3F6FA8;
+    }
+
+    select, input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px;
+      border: 1px solid #E5E7EB;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      background: #C21875;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #A11460;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2 id="titulo">SIREQ Reservas</h2>
+    <button class="logout" onclick="logout()">Cerrar sesión</button>
+  </div>
+
+  <!-- CONTENEDOR -->
+  <div class="container">
+    <div class="box">
+
+      <h2>Crear Reserva</h2>
+
+      <select id="puesto">
+        <option value="No">No reservar puesto</option>
+        <option>Puesto 1</option>
+        <option>Puesto 2</option>
+        <option>Puesto 3</option>
+      </select>
+
+      <select id="computador">
+        <option value="No">No reservar computador</option>
+        <option>PC-1</option>
+        <option>PC-2</option>
+        <option>PC-3</option>
+        <option>PC-4</option>
+        <option>PC-5</option>
+      </select>
+
+      <input type="date" id="fecha">
+      <input type="time" id="inicio">
+      <input type="time" id="fin">
+
+      <button onclick="reservar()">Crear Reserva</button>
+
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+
+    const API = "http://localhost:3000/api";
+    const usuario = localStorage.getItem("usuario");
+
+    // PROTECCIÓN
+    if (!usuario) {
+      window.location.href = "index.html";
+    }
+
+    // 🔥 TITULO DINÁMICO
+    document.getElementById("titulo").innerText = "Bienvenido a SIREQ, " + usuario;
+
+    // CREAR RESERVA
+    async function reservar() {
+      const puesto = document.getElementById("puesto").value;
+      const computador = document.getElementById("computador").value;
+      const fecha = document.getElementById("fecha").value;
+      const inicio = document.getElementById("inicio").value;
+      const fin = document.getElementById("fin").value;
+
+      if (!fecha || !inicio || !fin) {
+        alert("Completa todos los campos");
+        return;
+      }
+
+      try {
+        const res = await fetch(API + "/reservas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ usuario, puesto, computador, fecha, inicio, fin })
+        });
+
+        if (!res.ok) {
+          throw new Error("Error en el servidor");
+        }
+
+        await res.json();
+
+        alert("Su reserva ha sido creada exitosamente");
+        window.location.href = "mis_reservas.html";
+
+      } catch (error) {
+        console.error(error);
+        alert("Error al crear la reserva 😢\nVerifica que el servidor esté encendido");
+      }
+    }
+
+    // LOGOUT
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+  </script>
+
+</body>
+</html>

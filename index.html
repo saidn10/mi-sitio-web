@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SIREQ Login</title>
+
+<style>
+
+/* ===== FONDO ===== */
+body{
+  font-family: Arial;
+  background:#F4F6F8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* ===== CAJA ===== */
+.box{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== TITULO ===== */
+h2{
+  color:#3F6FA8;
+}
+
+/* ===== INPUTS ===== */
+input{
+  width:90%;
+  padding:10px;
+  margin:10px;
+  border:1px solid #E5E7EB;
+  border-radius:5px;
+}
+
+/* ===== BOTON ===== */
+button{
+  width:95%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  background:#C21875;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#A11460;
+}
+
+/* ===== LINK ===== */
+.link{
+  margin-top:15px;
+  display:block;
+  color:#3F6FA8;
+  cursor:pointer;
+}
+
+.link:hover{
+  color:#2e5280;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>SIREQ</h2>
+
+<input id="usuario" placeholder="Usuario">
+<input id="clave" type="password" placeholder="Clave">
+
+<button onclick="login()">Ingresar</button>
+
+<span class="link" onclick="irRegistro()">¿No tienes cuenta? Registrarse</span>
+
+<span class="link" onclick="recuperar()">¿Olvidaste tu contraseña?</span>
+
+</div>
+
+<script>
+
+const API = "http://localhost:3000/api";
+
+/* ================= LOGIN ================= */
+function login(){
+
+  const usuario = document.getElementById("usuario").value;
+  const clave = document.getElementById("clave").value;
+
+  if(!usuario || !clave){
+    alert("Completa todos los campos");
+    return;
+  }
+
+  fetch(API + "/login", {
+    method:"POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ usuario, clave })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    if(data.error){
+      alert(data.error);
+      return;
+    }
+
+    localStorage.setItem("usuario", usuario);
+    localStorage.setItem("rol", data.rol);
+
+    if(data.rol === "admin"){
+      window.location.href = "panel.html";
+    } else {
+      window.location.href = "reservas.html";
+    }
+
+  })
+  .catch(() => {
+    alert("Error conectando con el servidor");
+  });
+
+}
+
+/* ================= IR REGISTRO ================= */
+function irRegistro(){
+  window.location.href = "registro.html";
+}
+
+/* ================= RECUPERAR (FINAL CORRECTO) ================= */
+function recuperar(){
+
+  console.log("🟢 CLICK EN RECUPERAR");
+
+  const usuario = prompt("Ingresa tu usuario");
+  const correo = prompt("Ingresa tu correo");
+
+  console.log("👉 Usuario:", usuario);
+  console.log("👉 Correo:", correo);
+
+  if(!usuario || !correo){
+    alert("Debes completar los datos");
+    return;
+  }
+
+  fetch(API + "/recuperar", {
+    method:"POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ usuario, correo })
+  })
+  .then(async res => {
+
+    console.log("📡 STATUS:", res.status);
+
+    const texto = await res.text(); // 🔥 capturamos TODO
+
+    console.log("📩 RESPUESTA CRUDA:", texto);
+
+    try{
+      const data = JSON.parse(texto);
+
+      if(data.error){
+        alert(data.error);
+      }else{
+        alert("Correo enviado 📩 revisa tu Gmail");
+      }
+
+    }catch(e){
+      alert("El servidor falló (no respondió JSON)\nMira consola F12");
+    }
+
+  })
+  .catch(error => {
+    console.error("❌ ERROR:", error);
+    alert("Error conectando con el servidor 😢");
+  });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestionar Recursos</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#F4F6F8;
+  margin:0;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#3F6FA8;
+  color:white;
+}
+
+.container{
+  padding:20px;
+  text-align:center;
+}
+
+table{
+  width:80%;
+  margin:20px auto;
+  border-collapse: collapse;
+  background:white;
+}
+
+th, td{
+  padding:10px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:6px 10px;
+  margin:5px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Gestión de Recursos</h1>
+  <button onclick="volver()">Volver</button>
+</div>
+
+<div class="container">
+
+<h2>Computadores y Puestos</h2>
+
+<input id="nombre" placeholder="Nombre (PC-1 o Puesto 1)">
+
+<select id="tipo">
+  <option value="pc">Computador</option>
+  <option value="puesto">Puesto</option>
+</select>
+
+<button onclick="crear()">Agregar</button>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Tipo</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody id="tabla"></tbody>
+</table>
+
+</div>
+
+<script>
+
+const API = "http://localhost:3000/api";
+
+/* CARGAR */
+function cargar(){
+  fetch(API + "/recursos")
+  .then(r => r.json())
+  .then(data => {
+
+    let html = "";
+
+    data.forEach(r => {
+      html += `
+      <tr>
+        <td>${r.id}</td>
+        <td>${r.nombre}</td>
+        <td>${r.tipo}</td>
+        <td>
+          <button onclick="editar(${r.id}, '${r.nombre}', '${r.tipo}')">Editar</button>
+          <button onclick="eliminar(${r.id})">Eliminar</button>
+        </td>
+      </tr>
+      `;
+    });
+
+    document.getElementById("tabla").innerHTML = html;
+  });
+}
+
+/* CREAR */
+function crear(){
+  const nombre = document.getElementById("nombre").value;
+  const tipo = document.getElementById("tipo").value;
+
+  if(!nombre){
+    alert("Escribe un nombre");
+    return;
+  }
+
+  fetch(API + "/recursos", {
+    method:"POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ nombre, tipo })
+  })
+  .then(() => {
+    document.getElementById("nombre").value = "";
+    cargar();
+  });
+}
+
+/* EDITAR */
+function editar(id, nombreActual, tipoActual){
+
+  const nuevoNombre = prompt("Nuevo nombre:", nombreActual);
+  if(!nuevoNombre) return;
+
+  const nuevoTipo = prompt("Tipo (pc o puesto):", tipoActual);
+  if(!nuevoTipo) return;
+
+  fetch(API + "/recursos/" + id, {
+    method:"PUT",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      nombre: nuevoNombre,
+      tipo: nuevoTipo.toLowerCase()
+    })
+  })
+  .then(() => cargar());
+}
+
+/* ELIMINAR */
+function eliminar(id){
+  if(!confirm("¿Eliminar recurso?")) return;
+
+  fetch(API + "/recursos/" + id, {
+    method:"DELETE"
+  })
+  .then(() => cargar());
+}
+
+/* VOLVER */
+function volver(){
+  window.location.href = "panel.html";
+}
+
+/* AUTOLOAD */
+cargar();
+
+</script>
+
+</body>
+</html>

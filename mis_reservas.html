@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis Reservas</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #0d47a1, #1976d2);
+      margin: 0;
+    }
+    /* HEADER */
+    .header {
+      position: relative;
+      padding: 15px;
+      background: #1976d2;
+      color: white;
+      text-align: center;
+    }
+    .logout {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    /* TABLA */
+    table {
+      width: 90%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: white;
+      color: black;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+    th {
+      background: #1976d2;
+      color: white;
+    }
+    button {
+      padding: 5px 10px;
+      margin: 2px;
+      border: none;
+      cursor: pointer;
+    }
+    .cancelar {
+      background: red;
+      color: white;
+    }
+    .editar {
+      background: orange;
+    }
+    .nueva {
+      background: green;
+      color: white;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Mis Reservas</h2>
+    <button class="logout" onclick="logout()">Cerrar sesión</button>
+  </div>
+
+  <button class="nueva" onclick="nueva()">Nueva Reserva</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Puesto</th>
+        <th>Computador</th>
+        <th>Fecha</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+  </table>
+
+  <script>
+    const API = "http://localhost:3000/api";
+    const usuario = localStorage.getItem("usuario");
+
+    // PROTECCIÓN
+    if (!usuario) {
+      window.location.href = "index.html";
+    }
+
+    // CARGAR RESERVAS
+    function cargar() {
+      fetch(API + "/misReservas/" + usuario)
+        .then(res => res.json())
+        .then(data => {
+          let html = "";
+          data.forEach(r => {
+            html += `
+              <tr>
+                <td>${r.id}</td>
+                <td>${r.puesto}</td>
+                <td>${r.computador}</td>
+                <td>${r.fecha}</td>
+                <td>${r.inicio}</td>
+                <td>${r.fin}</td>
+                <td>${r.estado}</td>
+                <td>
+                  ${r.estado === "Cancelada" 
+                    ? "—" 
+                    : `<button class="cancelar" onclick="cancelar(${r.id})">Cancelar</button>
+                       <button class="editar" onclick="editar(${r.id})">Modificar</button>`}
+                </td>
+              </tr>
+            `;
+          });
+          document.getElementById("tabla").innerHTML = html;
+        });
+    }
+
+    // CANCELAR
+    function cancelar(id) {
+      fetch(API + "/reservas/" + id, {
+        method: "PUT"
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.error) {
+            alert(data.error);
+            return;
+          }
+          alert("Reserva cancelada correctamente");
+          cargar();
+        })
+        .catch(() => {
+          alert("Error cancelando la reserva");
+        });
+    }
+
+    // MODIFICAR
+    function editar(id) {
+      const fecha = prompt("Nueva fecha (YYYY-MM-DD):");
+      const inicio = prompt("Hora inicio:");
+      const fin = prompt("Hora fin:");
+      fetch(API + "/modificar/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fecha, inicio, fin })
+      })
+        .then(() => cargar());
+    }
+
+    // NUEVA RESERVA
+    function nueva() {
+      window.location.href = "reservas.html";
+    }
+
+    // LOGOUT
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    // AUTO LOAD
+    cargar();
+  </script>
+</body>
+</html>

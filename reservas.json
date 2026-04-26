@@ -1,0 +1,287 @@
+[
+  {
+    "id": 1775938245056,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": null,
+    "inicio": null,
+    "fin": null,
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1775945252786,
+    "usuario": "saito",
+    "puesto": "Puesto 2",
+    "computador": "PC-3",
+    "fecha": "2026-04-12",
+    "inicio": "08:00",
+    "fin": "09:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1775945792041,
+    "usuario": "saito",
+    "puesto": "Puesto 3",
+    "computador": "No",
+    "fecha": "2026-04-11",
+    "inicio": "18:00",
+    "fin": "19:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776005958671,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-2",
+    "fecha": "2026-07-10",
+    "inicio": "07:00",
+    "fin": "16:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776006016491,
+    "usuario": "saito",
+    "puesto": "No",
+    "computador": "PC-1",
+    "fecha": "2026-07-10",
+    "inicio": "11:07",
+    "fin": "12:08",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776007804295,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-2",
+    "fecha": "2026-04-12",
+    "inicio": "23:30",
+    "fin": "12:32",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776007933444,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-07-10",
+    "inicio": "07:00",
+    "fin": "11:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776008575901,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "1998-07-10",
+    "inicio": "01:00",
+    "fin": "02:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776008788924,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-07-10",
+    "inicio": "02:00",
+    "fin": "03:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776008963962,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-26",
+    "inicio": "16:00",
+    "fin": "16:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776012859226,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-2",
+    "fecha": "2026-07-10",
+    "inicio": "07:00",
+    "fin": "11:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776013759446,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-07-10",
+    "inicio": "11:00",
+    "fin": "00:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776015351948,
+    "usuario": "juan",
+    "puesto": "Puesto 2",
+    "computador": "PC-2",
+    "fecha": "2026-07-10",
+    "inicio": "07:00",
+    "fin": "08:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776017625714,
+    "usuario": "juanito",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776017631108,
+    "usuario": "juanito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776017805196,
+    "usuario": "juanito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776017929398,
+    "usuario": "juanito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-05-12",
+    "inicio": "19:00",
+    "fin": "20:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776027069717,
+    "usuario": "juanito2",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776027096066,
+    "usuario": "juan2",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-26",
+    "inicio": "10:00",
+    "fin": "12:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776027509918,
+    "usuario": "prueba1",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776027599217,
+    "usuario": "prueba2",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-26",
+    "inicio": "150:00",
+    "fin": "19:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776029165618,
+    "usuario": "juan4",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-27",
+    "inicio": "10:00",
+    "fin": "12:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776617410988,
+    "usuario": "saito2",
+    "puesto": "Puesto 1",
+    "computador": "PC-2",
+    "fecha": "2026-07-10",
+    "inicio": "08:00",
+    "fin": "12:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776624733646,
+    "usuario": "saito",
+    "puesto": "No",
+    "computador": "PC-1",
+    "fecha": "2026-04-19",
+    "inicio": "15:04",
+    "fin": "16:05",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776625606151,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-07-21",
+    "inicio": "06:00",
+    "fin": "12:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776636330688,
+    "usuario": "eliano",
+    "puesto": "Puesto 1",
+    "computador": "No",
+    "fecha": "2026-04-21",
+    "inicio": "12:00",
+    "fin": "13:00",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 1776639034563,
+    "usuario": "saito",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-07-12",
+    "inicio": "10:00",
+    "fin": "11:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776639985180,
+    "usuario": "juan4",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "09:00",
+    "fin": "10:00",
+    "estado": "Activa"
+  },
+  {
+    "id": 1776640060351,
+    "usuario": "juan4",
+    "puesto": "Puesto 1",
+    "computador": "PC-1",
+    "fecha": "2026-04-12",
+    "inicio": "09:00",
+    "fin": "10:00",
+    "estado": "Activa"
+  }
+]
